@@ -1,0 +1,228 @@
+# Complex System Dynamics Simulator
+
+A Python framework for modeling damage accumulation, phase transitions, and collapse thresholds in complex adaptive systems.
+
+## Core Concepts
+
+This simulator models:
+- **Damage Accumulation**: Non-linear damage propagation through interconnected nodes
+- **Phase Transitions**: Critical thresholds where system behavior changes qualitatively
+- **Recovery Dynamics**: Exponentially increasing recovery costs past critical mass
+- **Cascading Failures**: Probabilistic damage propagation through dependencies
+- **Hysteresis Effects**: Systems don't recover as easily as they degrade
+
+## Key Insight
+
+The model implements the principle that complex systems have mathematical thresholds beyond which recovery becomes exponentially expensive or impossible. This is not a political opinion but a universal property of complex systems.
+
+## Installation
+
+```bash
+pip install -r requirements.txt
+```
+
+## Quick Start
+
+```bash
+# Run baseline scenario
+python simulation_runner.py --scenario baseline --visualize
+
+# List available scenarios
+python simulation_runner.py --list-scenarios
+
+# Run Monte Carlo simulation
+python simulation_runner.py --scenario pandemic --monte-carlo 100
+
+# Find critical thresholds
+python simulation_runner.py --thresholds
+```
+
+## Usage Examples
+
+### Basic Simulation
+
+```python
+from system_model import ComplexSystem
+from phase_transitions import ThresholdDynamics
+from visualizer import SystemVisualizer
+
+# Create system
+system = ComplexSystem()
+
+# Apply damage event
+system.propagate_damage("healthcare", 20)
+
+# Run simulation
+for step in range(100):
+    system.step()
+    print(f"Step {step}: Damage {system.global_damage_ratio:.1%}")
+
+# Check warnings
+warnings = system.get_early_warnings()
+for warning in warnings:
+    print(warning)
+
+# Visualize
+viz = SystemVisualizer()
+viz.plot_system_network(system)
+viz.plot_trajectory(system.history)
+```
+
+### Custom Configuration
+
+```python
+from config_manager import ConfigurationManager, ScenarioConfig
+
+# Create custom configuration
+config = ConfigurationManager()
+
+# Add custom node
+config.add_node(
+    name="new_institution",
+    capacity=100,
+    recovery_rate=0.1,
+    vulnerability=1.2,
+    dependencies=["economy", "democracy"]
+)
+
+# Create custom scenario
+scenario = config.create_scenario(
+    name="custom_crisis",
+    description="User-defined crisis scenario",
+    duration=150,
+    events={
+        "healthcare": {0: 30, 20: 20},
+        "economy": {10: 25}
+    }
+)
+
+# Save configuration
+config.save_config("my_config.json")
+config.save_scenario(scenario)
+```
+
+### Counterfactual Analysis
+
+```python
+from simulation_runner import SimulationRunner
+
+runner = SimulationRunner()
+
+# Define alternative scenarios
+alternatives = [
+    {
+        "name": "early_intervention",
+        "events": {"healthcare": {0: 10}},  # Less initial damage
+        "node_mods": {"healthcare": {"recovery_rate": 0.2}}
+    },
+    {
+        "name": "resilient_system",
+        "node_mods": {"all": {"vulnerability": 0.7}}
+    }
+]
+
+# Run analysis
+results = runner.run_counterfactuals("pandemic", alternatives)
+
+for result in results:
+    print(f"{result['name']}: Final damage {result['result']['final_damage']:.1%}")
+```
+
+## System Architecture
+
+### Nodes (Subsystems)
+- Healthcare
+- Courts
+- Media
+- Elections
+- Education
+- Economy
+- Democracy
+- Infrastructure
+- Information
+- Social Trust
+
+Each node has:
+- **Capacity**: Maximum functioning level
+- **Damage**: Current damage level
+- **Recovery Rate**: Natural healing rate
+- **Vulnerability**: Damage susceptibility
+- **Dependencies**: Connected nodes
+
+### States
+- **Healthy**: >80% capacity
+- **Stressed**: 60-80% capacity
+- **Fragile**: 40-60% capacity
+- **Failing**: 20-40% capacity
+- **Failed**: <20% capacity
+
+### Phase Transitions
+1. **Stress Onset** (20% damage): System shows stress signals
+2. **Adaptation Failure** (35%): Normal mechanisms fail
+3. **Critical Transition** (50%): Recovery costs explode
+4. **Cascade Point** (65%): Self-sustaining failures
+5. **Collapse** (80%): Recovery may be impossible
+
+## Available Scenarios
+
+- **baseline**: Normal evolution with minor random shocks
+- **pandemic**: Health crisis with cascading effects
+- **financial_crisis**: Economic collapse scenario
+- **information_war**: Disinformation and epistemic breakdown
+- **institutional_decay**: Gradual erosion of institutions
+- **compound_crisis**: Multiple simultaneous crises
+- **recovery_test**: Test system recovery capacity
+- **tipping_point**: Push system to critical threshold
+
+## User Customization
+
+All parameters are user-updatable through JSON/YAML configuration files:
+
+```json
+{
+  "nodes": [
+    {
+      "name": "custom_node",
+      "capacity": 100,
+      "recovery_rate": 0.1,
+      "vulnerability": 1.0,
+      "dependencies": ["node1", "node2"]
+    }
+  ],
+  "simulation": {
+    "default_steps": 100,
+    "damage_propagation_factor": 0.3,
+    "cascade_threshold": 0.6
+  }
+}
+```
+
+## Mathematical Foundation
+
+The model implements:
+- **Percolation Theory**: Network fragmentation at ~40% node failure
+- **Phase Transitions**: Non-linear state changes at critical thresholds
+- **Exponential Recovery Costs**: `cost = base * exp(k * excess_damage)` past 50%
+- **Markov Chains**: State transition probabilities based on damage
+- **Hysteresis**: Recovery lag and state "stickiness"
+
+## Output
+
+The simulator generates:
+- Network visualizations showing node states and connections
+- Trajectory plots of damage accumulation over time
+- Phase diagrams showing transition regions
+- Recovery cost curves
+- Early warning indicators
+- Monte Carlo uncertainty analysis
+
+## Theory References
+
+This implementation is based on:
+- Complex Systems Theory
+- Percolation Theory
+- Critical Transitions in Nature and Society
+- Network Science
+- Resilience Theory
+
+The "Rule of 9s" analogy from medical triage applies: systems can tolerate damage up to a point, after which survival probability drops non-linearly.
