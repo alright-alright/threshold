@@ -76,9 +76,9 @@ graph LR
     end
 
     subgraph "Recovery Cost"
-        R1[Linear $] -->|<30%| R1
-        R1 -->|30-50%| R2[Polynomial $$]
-        R2 -->|>50%| R3[Exponential $$$$$]
+        R1[Linear Cost] -->|<30%| R1
+        R1 -->|30-50%| R2[Polynomial Cost]
+        R2 -->|>50%| R3[Exponential Cost]
     end
 
     D0 -.-> R1
