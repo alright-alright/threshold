@@ -1,6 +1,100 @@
 # Complex System Dynamics Simulator
 
+![Python](https://img.shields.io/badge/Python-3.8%2B-blue)
+![NumPy](https://img.shields.io/badge/NumPy-1.21%2B-orange)
+![Matplotlib](https://img.shields.io/badge/Matplotlib-3.4%2B-green)
+![Pandas](https://img.shields.io/badge/Pandas-1.3%2B-red)
+![NetworkX](https://img.shields.io/badge/NetworkX-2.6%2B-purple)
+![License](https://img.shields.io/badge/License-MIT-yellow)
+
 A Python framework for modeling damage accumulation, phase transitions, and collapse thresholds in complex adaptive systems.
+
+## System Architecture Diagram
+
+```mermaid
+graph TB
+    subgraph "System Nodes"
+        HC[Healthcare]
+        CT[Courts]
+        MD[Media]
+        EL[Elections]
+        ED[Education]
+        EC[Economy]
+        DM[Democracy]
+        IN[Infrastructure]
+        IF[Information]
+        ST[Social Trust]
+    end
+
+    subgraph "State Transitions"
+        H[Healthy >80%]
+        S[Stressed 60-80%]
+        F[Fragile 40-60%]
+        FL[Failing 20-40%]
+        FD[Failed <20%]
+    end
+
+    HC --> EC
+    ED --> EC
+    EC --> IN
+    CT --> DM
+    EL --> DM
+    MD --> DM
+    MD --> IF
+    ED --> IF
+    DM --> ST
+    IF --> ST
+    EC --> ST
+
+    H --> S
+    S --> F
+    F --> FL
+    FL --> FD
+
+    style HC fill:#2ecc71
+    style CT fill:#2ecc71
+    style MD fill:#f39c12
+    style EL fill:#f39c12
+    style ED fill:#e67e22
+    style EC fill:#e67e22
+    style DM fill:#e74c3c
+    style IN fill:#e74c3c
+    style IF fill:#c0392b
+    style ST fill:#c0392b
+```
+
+## Phase Transition Dynamics
+
+```mermaid
+graph LR
+    subgraph "Damage Accumulation"
+        D0[0% Stable] -->|20%| D1[Stress Onset]
+        D1 -->|35%| D2[Adaptation Failure]
+        D2 -->|50%| D3[Critical Mass]
+        D3 -->|65%| D4[Cascade Point]
+        D4 -->|80%| D5[System Collapse]
+    end
+
+    subgraph "Recovery Cost"
+        R1[Linear $] -->|<30%| R1
+        R1 -->|30-50%| R2[Polynomial $$]
+        R2 -->|>50%| R3[Exponential $$$$$]
+    end
+
+    D0 -.-> R1
+    D1 -.-> R1
+    D2 -.-> R2
+    D3 -.-> R3
+    D4 -.-> R3
+    D5 -.-> R3
+
+    style D0 fill:#2ecc71
+    style D1 fill:#f39c12
+    style D2 fill:#e67e22
+    style D3 fill:#e74c3c
+    style D4 fill:#c0392b
+    style D5 fill:#7f1e1e
+```
 
 ## Core Concepts
 
