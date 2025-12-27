@@ -121,6 +121,9 @@ pip install -r requirements.txt
 # Run baseline scenario
 python simulation_runner.py --scenario baseline --visualize
 
+# Test democracy at inflection point
+python analysis_runner.py
+
 # List available scenarios
 python simulation_runner.py --list-scenarios
 
@@ -129,6 +132,9 @@ python simulation_runner.py --scenario pandemic --monte-carlo 100
 
 # Find critical thresholds
 python simulation_runner.py --thresholds
+
+# Compare all system types
+python analysis_runner.py
 ```
 
 ## Usage Examples
@@ -259,6 +265,7 @@ Each node has:
 
 ## Available Scenarios
 
+### Original Scenarios
 - **baseline**: Normal evolution with minor random shocks
 - **pandemic**: Health crisis with cascading effects
 - **financial_crisis**: Economic collapse scenario
@@ -267,6 +274,41 @@ Each node has:
 - **compound_crisis**: Multiple simultaneous crises
 - **recovery_test**: Test system recovery capacity
 - **tipping_point**: Push system to critical threshold
+
+### Extended Real-World Scenarios
+
+#### Democracy Stress Test 2024
+Tests American democracy at current inflection point with realistic parameters:
+- Initial damage based on observable metrics (trust polls, polarization indices)
+- Information/social trust vulnerability set high, recovery near-zero
+- Models whether system has crossed critical 50% threshold
+
+#### Climate Cascade
+Models climate tipping points and their interactions:
+- Arctic ice → permafrost → methane → accelerated warming
+- Amazon dieback → rainfall patterns → agricultural collapse
+- Coral death → food systems → human migration
+
+#### Corporate Death Spiral
+Tech company facing cascading failures:
+- Customer trust breach → talent exodus → innovation collapse
+- Investor confidence → revenue → ability to recover
+- Models how companies become "un-saveable"
+
+#### Financial Contagion (2008-style)
+Banking system cascade:
+- Interbank trust freeze → liquidity crisis → credit crunch
+- Models why small triggers cause system-wide collapse
+
+#### Ecosystem Collapse
+Natural system degradation:
+- Apex predator loss → herbivore explosion → vegetation loss → soil death
+- Pollinator collapse → crop failure → starvation feedback
+
+#### Burnout Cascade
+Individual mental health system:
+- Sleep → cognition → performance → stress → sleep
+- Models why burnout becomes self-reinforcing
 
 ## User Customization
 
